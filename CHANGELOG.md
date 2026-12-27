@@ -1,5 +1,29 @@
 # CHANGELOG
 
+## zendy-usario
+
+This package is now a fork of 2amigos/yii2-usuario with its own name. See the [README](README.md).
+
+### 2.0.0
+
+- Chg: Renamed the package to `izend-code/zendy-usario`, it replaces `2amigos/yii2-usuario`
+- Chg: Removed the Bootstrap 3 views, Bootstrap 5 is the only supported UI framework
+- Chg: PHP 8.3 is the minimum version
+- Chg: `yiisoft/yii2-bootstrap5`, `kartik-v/yii2-widget-select2` and `twbs/bootstrap-icons` are required dependencies
+- Chg: Removed the IP, confirmation and password age columns from the user list
+- Enh: New design of the login page, with an optional image (`Module::$loginImage`)
+- Fix: Replaced Bootstrap 3 and 4 classes in the Bootstrap 5 views
+- Fix: Removed the text "account.php" from the two factor authentication message on the account page
+- Chg: Removed two factor authentication by SMS and the dependency `yetopen/yii2-sms-sender-interface`. The authenticator app 
+  and email stay available. See the [README](README.md) for users that still use SMS
+- Chg: Yii 2.0.55 is the minimum version, `yiisoft/yii2` is now a direct dependency
+- Chg: Raised the minimum versions of the other dependencies
+- Chg: The unit tests use PHPUnit. Removed Codeception, the functional tests and the code quality tools
+- Fix: An unknown two factor authentication method gave a "class not found" error
+- Enh: Added the optional seed migration `Da\User\Migration\Seed`, it creates the role `admin` and the first administrator
+- Chg: The README contains the install and upgrade instructions. Removed the documentation folder, see the documentation of 
+  the original for all options
+
 ## dev
 
 - Fix: Update last_login_at and last_login_ip on social networt authenticate (e.luhr)

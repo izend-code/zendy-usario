@@ -238,6 +238,11 @@ class Module extends BaseModule
      */
     public $mailViewPath = '@Da/User/resources/views/mail';
     /**
+     * @var string|null the image to display next to the login form, ie a logo. It accepts an URL or an alias like
+     *                  `@web/images/logo.svg`. If null, no image is displayed.
+     */
+    public $loginImage = null;
+    /**
      * @var string the session key name to impersonate users. Please, modify it for security reasons!
      */
     public $switchIdentitySessionKey = 'yuik_usuario';

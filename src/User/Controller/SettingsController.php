@@ -31,16 +31,14 @@ use Da\User\Service\EmailChangeService;
 use Da\User\Service\SessionHistory\TerminateUserSessionsService;
 use Da\User\Service\TwoFactorEmailCodeGeneratorService;
 use Da\User\Service\TwoFactorQrCodeUriGeneratorService;
-use Da\User\Service\TwoFactorSmsCodeGeneratorService;
 use Da\User\Traits\ContainerAwareTrait;
 use Da\User\Traits\ModuleAwareTrait;
 use Da\User\Validator\AjaxRequestModelValidator;
 use Da\User\Validator\TwoFactorCodeValidator;
 use Da\User\Validator\TwoFactorEmailValidator;
-use Da\User\Validator\TwoFactorTextMessageValidator;
-use http\Exception\InvalidArgumentException;
 use Yii;
 use yii\base\DynamicModel;
+use yii\base\InvalidArgumentException;
 use yii\base\InvalidParamException;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
@@ -120,8 +118,7 @@ class SettingsController extends Controller
                             'delete',
                             'two-factor',
                             'two-factor-enable',
-                            'two-factor-disable',
-                            'two-factor-mobile-phone'
+                            'two-factor-disable'
                         ],
                         'roles' => ['@'],
                     ],
@@ -478,11 +475,6 @@ class SettingsController extends Controller
             case 'email':
                 $emailCode = $this->make(TwoFactorEmailCodeGeneratorService::class, [$user])->run();
                 return $this->renderAjax('two-factor-email', ['id' => $id, 'code' => $emailCode]);
-            case 'sms':
-                // get mobile phone, if exists
-                $mobilePhone = $user->getAuthTfMobilePhone();
-                $smsCode = $this->make(TwoFactorSmsCodeGeneratorService::class, [$user])->run();
-                return $this->renderAjax('two-factor-sms', ['id' => $id, 'code' => $smsCode, 'mobilePhone' => $mobilePhone]);
             default:
                 throw new InvalidArgumentException("Invalid 2FA choice");
         }
@@ -578,37 +570,6 @@ class SettingsController extends Controller
         $this->make(TerminateUserSessionsService::class, [Yii::$app->user->id])->run();
 
         return $this->redirect(['session-history']);
-    }
-
-    public function actionTwoFactorMobilePhone($id)
-    {
-        Yii::$app->response->format = Response::FORMAT_JSON;
-
-        /** @var ?User $user */
-        $user = $this->userQuery->whereId($id)->one();
-
-        if (null === $user) {
-            return [
-                'success' => false,
-                'message' => Yii::t('usuario', 'User not found.')
-            ];
-        }
-        $mobilePhone = Yii::$app->request->get('mobilephone');
-        $currentMobilePhone = $user->getAuthTfMobilePhone();
-        $success = false;
-        if ($currentMobilePhone == $mobilePhone) {
-            $success = true;
-        } else {
-            $success = $user->updateAttributes(['auth_tf_mobile_phone' => $mobilePhone]);
-            $success = $success && $this->make(TwoFactorSmsCodeGeneratorService::class, [$user])->run();
-        }
-
-        return [
-                    'success' => $success,
-                    'message' => $success
-                    ? Yii::t('usuario', 'Mobile phone number successfully enabled.')
-                    : Yii::t('usuario', 'Error while enabling SMS two factor authentication. Please reload the page.'),
-                ];
     }
 
     /**

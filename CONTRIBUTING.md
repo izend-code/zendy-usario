@@ -2,7 +2,7 @@
 
 Contributions are **welcome** and will be fully **credited**.
 
-We accept contributions via Pull Requests on [Github](https://github.com/2amigos/yii2-usuario).
+We accept contributions via Pull Requests on [Github](https://github.com/izend-code/zendy-usario).
 
 
 ## Pull Requests
@@ -28,7 +28,12 @@ We accept contributions via Pull Requests on [Github](https://github.com/2amigos
 
 ## Running Tests
 
-See the *Running Tests* section on the [docs](http://yii2-usuario.readthedocs.io/en/latest/contributing/clean-code/).
+The unit tests do not need a database:
+
+```bash
+composer install
+composer test
+```
 
 
 **Happy coding**!

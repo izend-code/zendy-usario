@@ -36,18 +36,9 @@ Vagrantfile
 
 # javascript files
 /node_modules
-tests/_support/_generated
-tests/_output/*
 
 # temporary directory for various purposes
 /temp
-
-# ignore local codeception settings
-codeception.yml
-
-# Code Style Checkers and Mess Detectors
-/phpcs.xml
-.php-cs-fixer.cache
 
 # composer
 composer.lock

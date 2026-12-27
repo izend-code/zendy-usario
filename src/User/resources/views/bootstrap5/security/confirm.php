@@ -27,7 +27,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
 <div class="row align-items-center">
     <div class="col"></div>
-    <div class="col-xs-8 col-sm-7 col-md-6 col-lg-5 col-xl-4 ">
+    <div class="col-12 col-sm-7 col-md-6 col-lg-5 col-xl-4 ">
         <div class="card">
             <div class="card-header">
                 <h3 class="m-0"><?= Html::encode($this->title) ?></h3>
@@ -53,13 +53,13 @@ $this->params['breadcrumbs'][] = $this->title;
                         <?= Html::a(
                             Yii::t('usuario', 'Cancel'),
                             ['login'],
-                            ['class' => 'btn btn-default btn-block', 'tabindex' => '3']
+                            ['class' => 'btn btn-outline-secondary w-100', 'tabindex' => '3']
                         ) ?>
                     </div>
                     <div class="col-md-6">
                         <?= Html::submitButton(
                             Yii::t('usuario', 'Confirm'),
-                            ['class' => 'btn btn-primary btn-block', 'tabindex' => '3']
+                            ['class' => 'btn btn-primary w-100', 'tabindex' => '3']
                         ) ?>
                     </div>
                 </div>

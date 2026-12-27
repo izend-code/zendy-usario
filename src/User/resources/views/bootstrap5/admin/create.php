@@ -46,7 +46,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <?= Nav::widget(
                                     [
                                         'options' => [
-                                            'class' => 'nav-pills nav-stacked flex-column',
+                                            'class' => 'nav-pills flex-column',
                                         ],
                                         'items' => [
                                             [
@@ -93,7 +93,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
                                 <?= $this->render('/admin/_user', ['form' => $form, 'user' => $user]) ?>
 
-                                <div class="form-group">
+                                <div class="mb-3">
                                     <div class="offset-sm-2 col-lg-10">
                                         <div class="d-grid">
                                             <?= Html::submitButton(

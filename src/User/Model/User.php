@@ -262,7 +262,6 @@ class User extends ActiveRecord implements IdentityInterface
             'twoFactorSecretLength' => ['auth_tf_key', 'string', 'max' => 16],
             'twoFactorEnabledNumber' => ['auth_tf_enabled', 'boolean'],
             'twoFactorTypeLength' => ['auth_tf_type', 'string', 'max' => 20],
-            'twoFactorMobilePhoneLength' => ['auth_tf_mobile_phone', 'string', 'max' => 20],
         ];
     }
 
@@ -383,14 +382,5 @@ class User extends ActiveRecord implements IdentityInterface
     public function getAuthTfType()
     {
         return $this->getAttribute('auth_tf_type');
-    }
-
-    /**
-     * Returns the mobile phone number used for sms authentication two factor for the user
-     * @return ?string
-     */
-    public function getAuthTfMobilePhone()
-    {
-        return $this->getAttribute('auth_tf_mobile_phone');
     }
 }

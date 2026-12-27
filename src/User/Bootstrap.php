@@ -190,16 +190,6 @@ class Bootstrap implements BootstrapInterface
                         // Time duration of the code in seconds
                         'codeDurationTime' => 300,
                         'enabled' => true
-                    ],
-                    'sms' => [
-                        'class' => \Da\User\Validator\TwoFactorTextMessageValidator::class,
-                        'description' => Yii::t('usuario', 'Text message'),
-                        'configurationUrl' => 'user/settings/two-factor-sms',
-                        // component for sending sms
-                        'smsSender' => 'smsSender',
-                        // Time duration of the code in seconds
-                        'codeDurationTime' => 300,
-                        'enabled' => true
                     ]
                 ];
 

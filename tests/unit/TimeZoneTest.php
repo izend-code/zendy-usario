@@ -7,7 +7,7 @@ use yii\helpers\ArrayHelper;
 /**
  * Testing the Timezone generator functions
  */
-class TimeZoneTest extends \Codeception\Test\Unit
+class TimeZoneTest extends \PHPUnit\Framework\TestCase
 {
     // Basic test to check the function works
     public function testTimezoneHelper()

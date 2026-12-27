@@ -41,7 +41,7 @@ use yii\bootstrap5\ActiveForm;
 
     <?= $form->field($model, 'rememberMe')->checkbox() ?>
 
-    <?= Html::submitButton(Yii::t('usuario', 'Sign in'), ['class' => 'btn btn-primary btn-block']) ?>
+    <?= Html::submitButton(Yii::t('usuario', 'Sign in'), ['class' => 'btn btn-primary w-100']) ?>
 
     <?php ActiveForm::end(); ?>
 <?php else: ?>
@@ -49,7 +49,7 @@ use yii\bootstrap5\ActiveForm;
         Yii::t('usuario', 'Logout'),
         ['/user/security/logout'],
         [
-            'class' => 'btn btn-danger btn-block',
+            'class' => 'btn btn-danger w-100',
             'data-method' => 'post',
         ]
     ) ?>

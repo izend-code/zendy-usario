@@ -63,7 +63,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                         Yii::t('usuario', 'Disconnect'),
                                         $auth->createClientUrl($client),
                                         [
-                                            'class' => 'btn btn-danger btn-block',
+                                            'class' => 'btn btn-danger w-100',
                                             'data-method' => 'post',
                                         ]
                                     ) :
@@ -71,7 +71,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                         Yii::t('usuario', 'Connect'),
                                         $auth->createClientUrl($client),
                                         [
-                                            'class' => 'btn btn-success btn-block',
+                                            'class' => 'btn btn-success w-100',
                                         ]
                                     )
                                 ?>

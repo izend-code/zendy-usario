@@ -52,6 +52,6 @@ use kartik\select2\Select2;
     ]
 ) ?>
 
-<?= Html::submitButton(Yii::t('usuario', 'Save'), ['class' => 'btn btn-success btn-block']) ?>
+<?= Html::submitButton(Yii::t('usuario', 'Save'), ['class' => 'btn btn-success w-100']) ?>
 
 <?php ActiveForm::end() ?>

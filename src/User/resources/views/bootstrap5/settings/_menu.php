@@ -31,7 +31,7 @@ $networksVisible = count($authClientCollection->clients) > 0;
             <?= Html::img(
                 $user->profile->getAvatarUrl(24),
                 [
-                    'class' => 'img-rounded',
+                    'class' => 'rounded',
                     'alt' => $user->username,
                 ]
             ) ?>
@@ -42,7 +42,7 @@ $networksVisible = count($authClientCollection->clients) > 0;
         <?= \yii\bootstrap5\Nav::widget(
             [
                 'options' => [
-                    'class' => 'nav-pills nav-stacked flex-column',
+                    'class' => 'nav-pills flex-column',
                 ],
                 'items' => [
                     ['label' => Yii::t('usuario', 'Profile'), 'url' => ['/user/settings/profile']],

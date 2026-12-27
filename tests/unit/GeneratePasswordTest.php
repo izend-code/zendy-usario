@@ -13,7 +13,7 @@ use yii\base\Security;
  *      'special' => '!#$%&*+,-.:;<=>?@_~'
  * ];
  */
-class GeneratePasswordTest extends \Codeception\Test\Unit
+class GeneratePasswordTest extends \PHPUnit\Framework\TestCase
 {
     const ITERATIONS = 10000;
 

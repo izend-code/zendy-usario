@@ -25,7 +25,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="row">
     <div class="col"></div>
 
-    <div class="col-xs-8 col-sm-7 col-md-6 col-lg-5 col-xl-4 ">
+    <div class="col-12 col-sm-7 col-md-6 col-lg-5 col-xl-4 ">
         <div class="card">
             <div class="card-header">
                 <h3 class="m-0"><?= Html::encode($this->title) ?></h3>
@@ -51,7 +51,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?= $form->field($model, 'gdpr_consent')->checkbox(['value' => 1]) ?>
                 <?php endif ?>
 
-                <?= Html::submitButton(Yii::t('usuario', 'Sign up'), ['class' => 'btn btn-success btn-block']) ?>
+                <?= Html::submitButton(Yii::t('usuario', 'Sign up'), ['class' => 'btn btn-success w-100']) ?>
 
                 <?php ActiveForm::end(); ?>
             </div>

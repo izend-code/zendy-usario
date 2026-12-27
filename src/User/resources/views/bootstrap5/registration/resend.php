@@ -22,7 +22,7 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="row">
     <div class="col"></div>
-    <div class="col-xs-8 col-sm-7 col-md-6 col-lg-5 col-xl-4 ">
+    <div class="col-12 col-sm-7 col-md-6 col-lg-5 col-xl-4 ">
         <div class="card">
             <div class="card-header">
                 <h3 class="m-0"><?= Html::encode($this->title) ?></h3>
@@ -38,7 +38,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
                 <?= $form->field($model, 'email')->textInput(['autofocus' => true]) ?>
 
-                <?= Html::submitButton(Yii::t('usuario', 'Continue'), ['class' => 'btn btn-primary btn-block']) ?><br>
+                <?= Html::submitButton(Yii::t('usuario', 'Continue'), ['class' => 'btn btn-primary w-100']) ?><br>
 
                 <?php ActiveForm::end(); ?>
             </div>

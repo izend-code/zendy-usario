@@ -39,16 +39,6 @@ $this->params['breadcrumbs'][] = $this->title;
             'username',
             'email:email',
             [
-                'attribute' => 'registration_ip',
-                'value' => function ($model) {
-                    return $model->registration_ip == null
-                        ? '<span class="not-set">' . Yii::t('usuario', '(not set)') . '</span>'
-                        : $model->registration_ip;
-                },
-                'format' => 'html',
-                'visible' => !$module->disableIpLogging,
-            ],
-            [
                 'attribute' => 'created_at',
                 'value' => function ($model) {
                     if (extension_loaded('intl')) {
@@ -71,39 +61,6 @@ $this->params['breadcrumbs'][] = $this->title;
                 },
             ],
             [
-                'attribute' => 'last_login_ip',
-                'value' => function ($model) {
-                    return $model->last_login_ip == null
-                        ? '<span class="not-set">' . Yii::t('usuario', '(not set)') . '</span>'
-                        : $model->last_login_ip;
-                },
-                'format' => 'html',
-                'visible' => !$module->disableIpLogging,
-            ],
-            [
-                'header' => Yii::t('usuario', 'Confirmation'),
-                'value' => function ($model) {
-                    if ($model->isConfirmed) {
-                        return '<div class="text-center">
-                                <span class="text-success">' . Yii::t('usuario', 'Confirmed') . '</span>
-                            </div>';
-                    }
-
-                    return Html::a(
-                        Yii::t('usuario', 'Confirm'),
-                        ['confirm', 'id' => $model->id],
-                        [
-                            'class' => 'btn btn-xs btn-success btn-block',
-                            'data-method' => 'post',
-                            'data-confirm' => Yii::t('usuario', 'Are you sure you want to confirm this user?'),
-                        ]
-                    );
-                },
-                'format' => 'raw',
-                'visible' => $module->enableEmailConfirmation,
-            ],
-            'password_age',
-            [
                 'header' => Yii::t('usuario', 'Block status'),
                 'value' => function ($model) {
                     if ($model->isBlocked) {
@@ -111,7 +68,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             Yii::t('usuario', 'Unblock'),
                             ['block', 'id' => $model->id],
                             [
-                                'class' => 'btn btn-xs btn-success btn-block',
+                                'class' => 'btn btn-sm btn-success w-100',
                                 'data-method' => 'post',
                                 'data-confirm' => Yii::t('usuario', 'Are you sure you want to unblock this user?'),
                             ]
@@ -122,7 +79,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         Yii::t('usuario', 'Block'),
                         ['block', 'id' => $model->id],
                         [
-                            'class' => 'btn btn-xs btn-danger btn-block',
+                            'class' => 'btn btn-sm btn-danger w-100',
                             'data-method' => 'post',
                             'data-confirm' => Yii::t('usuario', 'Are you sure you want to block this user?'),
                         ]

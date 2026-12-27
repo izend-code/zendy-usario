@@ -22,6 +22,6 @@ use yii\bootstrap5\ActiveForm;
 
 <?= $form->field($model, 'className') ?>
 
-<?= Html::submitButton(Yii::t('usuario', 'Save'), ['class' => 'btn btn-success btn-block']) ?>
+<?= Html::submitButton(Yii::t('usuario', 'Save'), ['class' => 'btn btn-success w-100']) ?>
 
 <?php ActiveForm::end() ?>

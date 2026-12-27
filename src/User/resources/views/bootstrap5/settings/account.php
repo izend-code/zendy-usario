@@ -59,7 +59,7 @@ $module = Yii::$app->getModule('user');
 
                 <?= $form->field($model, 'current_password')->passwordInput() ?>
 
-                <div class="form-group">
+                <div class="mb-3">
                     <div class="offset-sm-2 col-lg-10">
                         <div class="d-grid">
                             <?= Html::submitButton(
@@ -134,14 +134,11 @@ $module = Yii::$app->getModule('user');
                                         case 'email':
                                             $message = Yii::t('usuario', 'The email address set is: "{0}".', [ $model->getUser()->email] );
                                             break;
-                                        case 'sms':
-                                            $message = Yii::t('usuario', 'The phone number set is: "{0}".', [ $model->getUser()->auth_tf_mobile_phone]);
-                                            break;
                                     }
                                 ?>
-                                <?= Yii::t('usuario', 'Your two factor authentication method is based on "{0}".', [$method]) . ' account.php' . $message ?>
+                                <?= Yii::t('usuario', 'Your two factor authentication method is based on "{0}".', [$method]) . ' ' . $message ?>
                             </p>
-                            <div class="text-right">
+                            <div class="text-end">
                             <?= Html::a(
                                 Yii::t('usuario', 'Disable two factor authentication'),
                                 ['two-factor-disable', 'id' => $model->getUser()->id],
@@ -169,7 +166,7 @@ $module = Yii::$app->getModule('user');
                         <?= Yii::t('usuario', 'It will be deleted forever') ?>.
                         <?= Yii::t('usuario', 'Please be certain') ?>.
                     </p>
-                    <div class="text-right">
+                    <div class="text-end">
                         <?= Html::a(
                             Yii::t('usuario', 'Delete account'),
                             ['delete'],
@@ -192,7 +189,6 @@ $module = Yii::$app->getModule('user');
     // consider overriding this view and include your very own approach
     $uri = Url::to(['two-factor', 'id' => $model->getUser()->id]);
     $verify = Url::to(['two-factor-enable', 'id' => $model->getUser()->id]);
-    $mobilePhoneRegistration = Url::to(['two-factor-mobile-phone', 'id' => $model->getUser()->id]);
     $js = <<<JS
     var choice = '';
     $('#tfmodal')
@@ -227,7 +223,7 @@ $(document)
         $.getJSON('{$verify}', {code: $('#tfcode').val(), choice: choice}, function(data){
             btn.prop('disabled', false);
             if(data.success) {
-                $('#enable_tf_btn, #disable_tf_btn').toggleClass('hide');
+                $('#enable_tf_btn, #disable_tf_btn').toggleClass('d-none');
                 $('#tfmessage').removeClass('alert-danger').addClass('alert-success').find('p').text(data.message);
                 setTimeout(function() { $('#tfmodal').modal('hide'); }, 2000);
                 window.location.reload();
@@ -236,26 +232,7 @@ $(document)
                 $('#tfmessage').removeClass('alert-info').addClass('alert-danger').find('p').text(data.message);
             }
         }).fail(function(){ btn.prop('disabled', false); });
-    })
-    .on('click', '.btn-submit-mobile-phone', function(e) {
-        e.preventDefault();
-        var btn = $(this);
-        btn.prop('disabled', true);
-
-        $.getJSON('{$mobilePhoneRegistration}', {mobilephone: $('#mobilephone').val()}, function(data){
-            btn.prop('disabled', false);
-            if(data.success) {
-                btn.prop('disabled', true);
-                $('#smssection').toggleClass('hide');
-                $('#sendnewcode').toggleClass('hide');
-                $('#tfmessagephone').removeClass('alert-danger').addClass('alert-success').find('p').text(data.message);
-            } else {
-                $('input#phonenumber').val('');
-                $('#tfmessagephone').removeClass('alert-info').addClass('alert-danger').find('p').text(data.message);
-            }
-        }).fail(function(){ btn.prop('disabled', false); });
-
-    })
+    });
 JS;
 
     $this->registerJs($js);

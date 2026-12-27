@@ -74,7 +74,7 @@ $timezoneHelper = $model->make(TimezoneHelper::class);
 
                 <?= $form->field($model, 'bio')->textarea() ?>
 
-                <div class="form-group">
+                <div class="mb-3">
                     <div class="offset-sm-2 col-lg-10">
                         <div class="d-grid">
                             <?= Html::submitButton(
